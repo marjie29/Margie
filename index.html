@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deployment for Nieza ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Dancing+Script:wght@700&display=swap');
+        body { font-family: 'Inter', sans-serif; background: #fff5f7; overflow-x: hidden; }
+        .cursive { font-family: 'Dancing+Script', cursive; }
+        .btn-transition { transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        #noButton { position: absolute; z-index: 50; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div id="main-card" class="max-w-md w-full glass p-8 rounded-3xl shadow-2xl text-center border border-pink-100 relative">
+        
+        <div id="step-1">
+            <div class="mb-6">
+                <img src="https://media.tenor.com/T_7_S_8z9mUAAAAi/cute-begging.gif" alt="Begging" class="mx-auto w-32 h-32 rounded-lg">
+                <p class="text-pink-500 font-mono text-sm mt-2">v1.0.valentine-prod</p>
+            </div>
+            
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Can you be my Valentine, baby Nieza? 🥺</h1>
+            <p class="text-gray-600 mb-8">System status: Waiting for your input...</p>
+
+            <div class="flex justify-center gap-4 h-16 items-center">
+                <button onclick="sayYes()" class="btn-transition bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full font-bold shadow-lg transform hover:scale-110">
+                    Yes ❤️
+                </button>
+                <button id="noButton" onmouseover="moveButton()" onclick="begMore()" class="btn-transition bg-gray-200 text-gray-700 px-8 py-3 rounded-full font-bold">
+                    No ☹️
+                </button>
+            </div>
+        </div>
+
+        <div id="step-beg" class="hidden">
+            <img src="https://media.tenor.com/z_I0Y9_m_7wAAAAi/tkthao219-bubududu.gif" class="mx-auto w-32 mb-4">
+            <h2 class="text-2xl font-bold text-pink-600 mb-4">Wait! Error 404: "No" not found!</h2>
+            <p class="mb-6">Please drink this Love Potion 🧪 to fix the system!</p>
+            <button onclick="sayYes()" class="bg-purple-500 text-white px-8 py-4 rounded-2xl animate-bounce font-bold">
+                Drink Potion & Say YES! 🍷
+            </button>
+        </div>
+
+        <div id="step-2" class="hidden text-left">
+            <h2 class="text-2xl font-bold text-pink-600 mb-6 text-center">OMGGG! KILIG MUCH! 🥰</h2>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700">What specific food are we eating? 🍕</label>
+                    <input type="text" id="food" placeholder="e.g. Samgyup, Sushi, Jollibee..." class="w-full p-3 border-2 border-pink-200 rounded-xl focus:outline-none focus:border-pink-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700">What movies are we watching? 🍿</label>
+                    <input type="text" id="movie" placeholder="Horror? Romance? Netflix?" class="w-full p-3 border-2 border-pink-200 rounded-xl focus:outline-none focus:border-pink-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700">On Cam Mas (Rounds)? 🔥</label>
+                    <input type="number" id="rounds" placeholder="How many rounds?" class="w-full p-3 border-2 border-pink-200 rounded-xl focus:outline-none focus:border-pink-500">
+                </div>
+                <button onclick="finalSubmit()" class="w-full bg-pink-500 text-white font-bold py-3 rounded-xl mt-4">
+                    Lock it in! 🔒
+                </button>
+            </div>
+        </div>
+
+        <div id="step-3" class="hidden">
+            <img src="https://media.tenor.com/0vKInX8Vv8AAAAAi/cute-flower.gif" class="mx-auto w-48 mb-4 rounded-full border-4 border-pink-300">
+            <h2 class="cursive text-4xl text-pink-600 mb-4 animate-pulse">It's a Date!</h2>
+            <p class="text-gray-700 leading-relaxed mb-6">
+                I'm so excited na maging date kita, Nieza! <br>
+                Preparing the best day ever... 🚀
+            </p>
+            <p class="font-bold text-xl text-pink-500">I love you so much, my baby Nieza ❤️</p>
+        </div>
+
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noButton');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function begMore() {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-beg').classList.remove('hidden');
+        }
+
+        function sayYes() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-beg').classList.add('hidden');
+            document.getElementById('step-2').classList.remove('hidden');
+        }
+
+        function finalSubmit() {
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.remove('hidden');
+            confetti({ particleCount: 200, spread: 100 });
+        }
+    </script>
+</body>
+</html>
